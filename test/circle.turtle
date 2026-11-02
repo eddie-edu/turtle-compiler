@@ -1,0 +1,7 @@
+size = 1
+turn 1
+
+repeat 360 [
+    forward size
+    rotate turn
+]

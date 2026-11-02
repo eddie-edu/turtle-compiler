@@ -1,0 +1,2 @@
+pendown
+forward #FF0000 //should error here
