@@ -1,8 +1,8 @@
 size = 1
-turn 1
+rotate=1
 
 pendown
 repeat 360 [
     forward size
-    rotate turn
+    turn rotate
 ]
