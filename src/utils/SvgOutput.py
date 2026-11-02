@@ -20,6 +20,6 @@ class SvgOutput:
         svg_element = '<svg viewBox="{} {} {} {}" xmlns="http://www.w3.org/2000/svg">'.format(self.min_x-padding, self.min_y-padding, self.max_x - self.min_x + (padding * 2), self.max_y - self.min_y + (padding * 2))
         svg_element += '<rect x="{}" y ="{}" width="100%" height="100%" fill="white" />'.format(self.min_x-padding, self.min_y-padding) #FOR BACKGROUND COLOR
         for line in self.lines:
-            svg_element += '<line x1="{}" y1="{}" x2="{}" y2="{}" stroke="black" />'.format(*line)
+            svg_element += '<line x1="{}" y1="{}" x2="{}" y2="{}" stroke="#{:06x}" />'.format(*line)
         svg_element += '</svg>'
         return svg_element

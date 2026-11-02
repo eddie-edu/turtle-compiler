@@ -6,8 +6,10 @@
 import sys
 import math
 
-from src.utils.SvgOutput import SvgOutput
+from utils.SvgOutput import SvgOutput
 
+# LIMITATIONS
+# JZ should be replaced with a "jump is less than or equal too". repeat -1 will loop forever.
 
 class ArgStack:
     def __init__(self):
@@ -103,6 +105,9 @@ def run_bytecode(bytecode) -> SvgOutput:
             case "div":
                 n1 = float(arg_stack.pop())
                 n2 = float(arg_stack.pop())
+
+                if n1 == 0:
+                    raise RuntimeError("Runtime error: attempt to divide by zero")
                 arg_stack.push(n2 / n1)
 
             #turtle specific
@@ -113,13 +118,18 @@ def run_bytecode(bytecode) -> SvgOutput:
             case "turn":
                 degrees = float(arg_stack.pop())
                 rotation += math.radians(degrees)
+            case "set_color":
+                color_code = int(arg_stack.pop())
+                if color_code < 0 or color_code > 0xFFFFFF:
+                    raise ValueError(f"Runtime error: Invalid color code") #realistically, should never be called, as this will fail the regex check.
+                color = color_code
             case "forward":
                 steps = float(arg_stack.pop())
                 x1 = x + math.sin(rotation) * steps
                 y1 = y + math.cos(rotation) * steps
                 
                 if pen_down:
-                    svg.draw_line(x, y, x1, y1, 0) # TODO have this be the real color
+                    svg.draw_line(x, y, x1, y1, color) # TODO have this be the real color
 
                 x = x1
                 y = y1
