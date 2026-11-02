@@ -1,0 +1,4 @@
+size = 0
+
+pendown
+forward 100 / size //division by zero error

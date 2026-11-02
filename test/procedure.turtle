@@ -1,0 +1,17 @@
+//fully shows functions, arguments, and operations
+
+to poly(sides, len)[
+  repeat sides [
+    forward len
+    turn 360 / sides
+  ]
+]
+
+set_color #FF0000
+pendown
+call poly(3, 80)
+penup
+forward 100
+set_color #0000FF
+pendown
+call poly(6, 40 + 10)

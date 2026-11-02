@@ -1,0 +1,12 @@
+pendown
+repeat 4 [
+  forward 100
+  turn 90
+]
+penup
+forward 150
+pendown
+repeat 4 [
+  forward 100
+  turn 90
+]
