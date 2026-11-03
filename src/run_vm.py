@@ -4,7 +4,7 @@
 
 import sys
 
-from src.bytecode import Bytecode
+from bytecode import Bytecode
 from vm.vm import VM
 
 if len(sys.argv) not in (2, 3):

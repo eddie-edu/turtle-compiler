@@ -1,6 +1,8 @@
 import inspect
 import math
 
+MAX_CALL_STACK = 1000
+
 class Address(int): #basically all this is is a placeholder for the label conversion step
     pass
 
@@ -104,3 +106,15 @@ def set_color(vm, color_code: float):
 @opcode()
 def forward(vm, steps: float):
     vm.turtle.forward(steps)
+
+# procedures
+@opcode(1)
+def call(vm, address: Address): #basically a jump, but it puts the current line in the call stack for RET
+    if len(vm.call_stack) >= MAX_CALL_STACK: #hardcoded, can move to a variable in VM later
+        raise RuntimeError(f"Runtime error: callstack is full! (>={MAX_CALL_STACK})")
+    vm.call_stack.push(vm.line_num)
+    jmp(vm, address) #call this function directly, in case we make changes to jmp this is done automatically
+
+@opcode()
+def ret(vm): #just jumps to the latest value in call stack
+    jmp(vm, vm.call_stack.pop()) #just returns to the latest argument

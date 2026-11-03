@@ -1,7 +1,5 @@
-from dis import Instruction
-
 from .classes import ArgStack
-from src.bytecode import Bytecode, Instruction
+from bytecode import Bytecode, Instruction
 from .opcodes import opcodes
 import math
 
@@ -33,6 +31,7 @@ class VM:
     def __init__(self, bytecode: Bytecode):
         self.bytecode = bytecode
         self.arg_stack = ArgStack()
+        self.call_stack = ArgStack()
         self.svg = SvgOutput()
         self.turtle = Turtle(self.svg)
         self.variables = {}
