@@ -8,9 +8,6 @@ import math
 
 from utils.SvgOutput import SvgOutput
 
-# LIMITATIONS
-# JZ should be replaced with a "jump is less than or equal too". repeat -1 will loop forever.
-
 class ArgStack:
     def __init__(self):
         self.stack = []
@@ -57,13 +54,24 @@ def run_bytecode(bytecode) -> SvgOutput:
             case "jz":
                 address = int(args[0]) #make sure these are ints
                 if address is None:
-                    raise ValueError(f"Invalid address on JMP (line {line_num + 1})")
+                    raise ValueError(f"Invalid address on JZ (line {line_num + 1})")
                 elif address < 0 or address >= len(lines):
-                    raise ValueError(f"Address out of bounds on JMP (line {line_num + 1})")
+                    raise ValueError(f"Address out of bounds on JZ (line {line_num + 1})")
 
                 value = arg_stack.pop()
 
                 if value == 0:
+                    line_num = address - 1  # subtract 1 as the loop will increment 1
+            case "jle":
+                address = int(args[0]) #make sure these are ints
+                if address is None:
+                    raise ValueError(f"Invalid address on JLE (line {line_num + 1})")
+                elif address < 0 or address >= len(lines):
+                    raise ValueError(f"Address out of bounds on JLE (line {line_num + 1})")
+
+                value = arg_stack.pop()
+
+                if value <= 0:
                     line_num = address - 1  # subtract 1 as the loop will increment 1
             case "push":
                 arg = float(args[0])
