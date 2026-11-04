@@ -1,0 +1,5 @@
+pendown
+repeat 4 // no [, will error
+    forward 100
+    turn 90
+]

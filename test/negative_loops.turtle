@@ -1,4 +1,4 @@
 pendown
-repeat 0 [ //should never run
+repeat -3 [
     forward 100
 ]
