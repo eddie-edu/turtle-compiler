@@ -135,7 +135,5 @@ repeat 4 [
 ]
 penup"""
 
-for token in scanner(source):
-    print(token)
 
 
