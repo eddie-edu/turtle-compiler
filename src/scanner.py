@@ -128,12 +128,15 @@ def scanner(source):
     return tokens
 
 # Tests the scanner using Turtle source code
-source = """pendown
+if __name__== "__main__":
+    source = """pendown
 repeat 4 [
     forward 100
     turn -90
 ]
 penup"""
 
+    for token in scanner(source):
+        print(token)
 
 
