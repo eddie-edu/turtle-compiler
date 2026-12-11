@@ -25,18 +25,30 @@ with open(FILENAME, "r") as f:
 stage = "Lexical"
 try:
     tokens = scanner(source)
+    print("\n=== TOKENS ===")
+    for token in tokens:
+        print(token)
 
     stage = "Syntax"
     tree = parse(tokens)
 
+    print("\n=== AST ===")
+    print(tree)
+
     stage = "Semantic"
     analyse(tree)
+    print("\n=== SEMANTIC ANALYSIS ===")
+    print("Semantic analysis passed.")
 
     stage = "Code generation"
     assembly = generate(tree)
+    print("\n=== GENERATED INSTRUCTIONS ===")
+    print(assembly)
 
     stage = "Assembly"
     Bytecode(assembly)  #catch any bad bytecode
+    print("\n=== ASSEMBLY VALIDATION ===")
+    print("Assembly validation passed.")
 
 except Exception as e:
     message = str(e)
