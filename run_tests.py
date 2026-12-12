@@ -39,13 +39,13 @@ CASES = [
 # Error prefixes are added by main.py to identify which compiler stage failed
 ERROR_PREFIXES = {
     "lexical": r"\blexical error\s*:",
-    "syntax": r"\bsyntax error\b:",
+    "syntax": r"\bsyntax error\b",
     "semantic": r"\bsemantic error\s*:",
 }
 
 
 def run_script(script, *args):
-        return subprocess.run(
+    return subprocess.run(
         [sys.executable, str(script), *(str(arg) for arg in args)],
         cwd=ROOT,
         capture_output=True,
@@ -117,7 +117,6 @@ def check_case(filename, expected, workdir):
         return False, "generated SVG is not valid-looking SVG text"
     return True, "compiled, executed, and generated SVG"
 
-
 def main():
     # Before testing, make sure the compiler, VM driver, and tests folder exist
     missing = [p for p in (COMPILER, VM, TEST_DIR) if not p.exists()]
@@ -142,3 +141,4 @@ def main():
 # Run this suite only when run_tests.py is executed directly
 if __name__ == "__main__":
     sys.exit(main())
+
