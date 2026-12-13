@@ -68,6 +68,7 @@ class CodeGenerator:
         elif isinstance(expr, Variable):
             self.emit('LOAD', self.variable_name(expr.name))
 
+
         # Generates instructions for an expression with one operator
         elif isinstance(expr, Unary):
             if expr.op == '-':
@@ -75,6 +76,9 @@ class CodeGenerator:
                 self.emit('PUSH', 0)
                 self.expression(expr.operand)
                 self.emit('SUB')
+            elif expr.op == '+':
+                # Generates the operand without changing its value
+                self.expression(expr.operand)
             else:
                 raise ValueError(f'Unsupported unary operator: {expr.op}')
 
@@ -103,7 +107,10 @@ class CodeGenerator:
             # Generates instructions for moving turning or changing color
             elif isinstance(stmt, (Forward, Turn, SetColor)):
                 self.expression(stmt.value)
-                self.emit({Forward: 'FORWARD', Turn: 'TURN', SetColor: 'SET_COLOR'}[type(stmt)])
+                self.emit({Forward: 'FORWARD',
+                           Turn: 'TURN',
+                           SetColor: 'SET_COLOR'
+                           }[type(stmt)])
 
             # Lifts the pen so movement does not draw a line
             elif isinstance(stmt, PenUp):
@@ -224,3 +231,4 @@ class CodeGenerator:
 # Creates the code generator and returns the generated assembly text
 def generate(program):
     return CodeGenerator().generate(program)
+
