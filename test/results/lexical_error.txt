@@ -1,1 +1,1 @@
-Lexical error: line 2: unexpected character '#'
+Lexical error: Invalid color #12345 at line 2
