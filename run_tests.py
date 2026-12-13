@@ -29,6 +29,7 @@ CASES = [
     ("two_squares.turtle", "valid"),
     ("procedure.turtle", "valid"),
     ("circle.turtle", "valid"),
+    ("negative_loops.turtle", "valid"),
     ("lexical_error.turtle", "lexical"),
     ("syntax_error.turtle", "syntax"),
     ("semantic_error_1.turtle", "semantic"),
@@ -141,4 +142,5 @@ def main():
 # Run this suite only when run_tests.py is executed directly
 if __name__ == "__main__":
     sys.exit(main())
+
 
