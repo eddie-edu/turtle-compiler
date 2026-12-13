@@ -83,7 +83,10 @@ def div(vm, n1: float, n2: float):
     vm.arg_stack.push(n1 / n2)
 
 @opcode()
-def mod(vm, n1: float, n2: float): #in case we want it
+def mod(vm, n1: float, n2: float):
+    # Checks if the divisor is zero before performing modulo
+    if n2 == 0:
+        raise RuntimeError("Runtime error: attempt to divide by zero")
     vm.arg_stack.push(n1 % n2)
 
 #turtle specific
