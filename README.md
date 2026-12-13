@@ -12,7 +12,7 @@ The compiler performs scanning, parsing, semantic analysis, and code generation.
 
 ## Requirements
 
-Python 3.9 or newer. No additional Python packages are required.
+Python 3.10 or newer. No additional Python packages are required.
 
 ## Running a Turtle Program
 
