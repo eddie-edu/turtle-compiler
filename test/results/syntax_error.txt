@@ -1,1 +1,1 @@
-Syntax error: line 3: expected '[' but found 'forward'
+Syntax error on line 3: expected LBRACKET, got FORWARD ('forward')
