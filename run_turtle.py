@@ -24,10 +24,13 @@ subprocess.run(
 )
 
 # Execute the generated instructions to create an SVG drawing
-subprocess.run(
+result = subprocess.run(
     [sys.executable, str(root / "src/run_vm.py"), str(tc_file), str(svg_file)],
     cwd=root,
-    check=True
+    check=False
 )
 
-print(f"SVG drawing generated: {svg_file}")
+if result.returncode != 0:
+    sys.exit(result.returncode)
+
+print(f"SVG drawing generated: {svg_file}") 
