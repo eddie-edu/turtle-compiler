@@ -18,7 +18,10 @@ with open(FILENAME, "r") as f:
 
 bytecode = Bytecode(code)
 runtime = VM(bytecode)
-svg = runtime.run()
+try:
+    svg = runtime.run()
+except RuntimeError as e:
+    sys.exit(str(e))
 
 with open(OUTPUT, "w") as f:
     f.write(svg.svg())
